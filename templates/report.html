@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório de Análise</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; background-color: #f4f4f9; }
+        .container { max-width: 800px; margin: auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1, h2 { color: #333; }
+        .report-meta { margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid #eee; }
+        .report-meta p { margin: 5px 0; }
+        .report-content { background-color: #fafafa; padding: 15px; border-radius: 4px; border: 1px solid #ddd; white-space: pre-wrap; word-wrap: break-word; }
+        a { color: #007bff; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Relatório de Análise de Arquivo</h1>
+
+        {% if report %}
+        <div class="report-meta">
+            <p><strong>Nome do Arquivo:</strong> {{ report.filename }}</p>
+            <p><strong>Tamanho:</strong> {{ report.size_kb }} KB</p>
+        </div>
+
+        <h2>Conteúdo do Arquivo:</h2>
+        <pre class="report-content">{{ report.content }}</pre>
+        {% else %}
+        <p>Nenhum dado de relatório para exibir. Ocorreu um erro.</p>
+        {% endif %}
+
+        <br>
+        <a href="{{ url_for('index') }}">Analisar outro arquivo</a>
+    </div>
+</body>
+</html>
